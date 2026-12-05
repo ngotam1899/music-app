@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thử thách Tiếng Anh 12 – Đề số 1</title>
+<style>
+:root{color-scheme:light;--bg:#eef3fb;--ink:#1b2333;--muted:#667085;--pri:#2b5cd6;--pri2:#1e46ad;--ok:#22a05a;--bad:#d64545;--warn:#f0a31a;--card:#fff;--line:#dfe5f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,#e8f0ff,#f6f9ff 40%,#fff5e6);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 40px}
+h1{margin:6px 0 2px;text-align:center;font-size:clamp(24px,4vw,36px);color:var(--pri2)}
+.sub{text-align:center;color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(30,60,120,.12);border:1px solid var(--line)}
+.hidden{display:none!important}
+label{font-weight:600;display:block;margin:12px 0 6px}
+input[type=text],select{width:100%;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px}
+input:focus,select:focus{outline:none;border-color:var(--pri)}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+.btn{border:none;border-radius:12px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;transition:.15s}
+.btn-pri{background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--pri2)}
+.btn-pri:hover{filter:brightness(1.08)} .btn-pri:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pri2)}
+.btn-sub{background:#ff8a1f;color:#fff;box-shadow:0 4px 0 #c76200}
+.btn-ghost{background:#e9eef8;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.rules{background:#f2f6ff;border-left:5px solid var(--pri);padding:12px 16px;border-radius:8px;margin-top:16px;line-height:1.55;font-size:15px}
+.rules ul{margin:6px 0 0;padding-left:20px}
+.center{text-align:center}
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pill{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:600}
+.pill b{color:var(--pri2)}
+.pill.timer.low{background:#ffecec;border-color:#f3b0b0;color:var(--bad)}
+.progress{height:10px;background:#dde5f3;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.progress>div{height:100%;background:linear-gradient(90deg,#4f8cff,#7c5cff);width:0;transition:width .3s}
+.layout{display:grid;grid-template-columns:1fr 250px;gap:16px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.stage{display:grid;grid-template-columns:1fr;gap:14px}
+.stage.has-passage{grid-template-columns:1.05fr 1fr}
+@media(max-width:1000px){.stage.has-passage{grid-template-columns:1fr}}
+.passage{background:#fffdf7;border:1px solid #eadfbf;border-radius:14px;padding:16px 18px;max-height:64vh;overflow:auto;font-size:15.5px;line-height:1.6}
+.passage h3{margin:0 0 8px;text-align:center;color:var(--pri2)}
+.passage p{margin:0 0 10px} .passage ul{margin:4px 0 10px;padding-left:20px}
+.passage .blank{background:#eef1f8;padding:0 6px;border-radius:5px;font-weight:700}
+.passage .blank.now{background:#ffd54a}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 6px 18px rgba(30,60,120,.08)}
+.qnum{display:inline-block;background:var(--pri);color:#fff;font-weight:800;padding:5px 14px;border-radius:999px;margin-bottom:8px}
+.instr{font-size:13.5px;color:var(--muted);font-style:italic;margin-bottom:8px}
+.qtext{font-size:19px;line-height:1.5;margin-bottom:12px}
+.qtext .lines{margin-top:6px;font-size:17px} .qtext .lines div{margin:3px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.long{grid-template-columns:1fr}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;cursor:pointer;color:var(--ink);line-height:1.4;transition:.12s}
+.opt:hover{border-color:#9bb6f5;background:#f6f9ff}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:#e4ebfa;color:var(--pri2);display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.sel{border-color:var(--pri);background:#eaf0ff}
+.opt.sel .k{background:var(--pri);color:#fff}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;align-self:start;position:sticky;top:12px}
+.side h4{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grid button{border:1px solid var(--line);background:#f5f7fb;border-radius:8px;padding:7px 0;font-weight:700;cursor:pointer;color:var(--ink)}
+.grid button.done{background:#dbe6ff;border-color:#9bb6f5;color:var(--pri2)}
+.grid button.cur{outline:2px solid var(--pri)}
+.legend{font-size:12.5px;color:var(--muted);margin:8px 0 12px}
+.overlay{position:fixed;inset:0;background:rgba(15,25,50,.55);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modal{background:#fff;border-radius:16px;padding:22px;max-width:420px;width:100%;text-align:center}
+.score-big{font-size:clamp(56px,12vw,96px);font-weight:900;color:var(--pri2);line-height:1.1;margin-top:6px}
+.verdict{font-size:22px;font-weight:800;margin:6px 0}
+.stars{font-size:34px;letter-spacing:4px;color:#f5b301}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.stat{background:#f2f6ff;border-radius:12px;padding:10px 18px;min-width:120px}
+.stat b{display:block;font-size:24px}
+table.review{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
+table.review th,table.review td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.review th{background:var(--pri2);color:#fff}
+table.review td.c{text-align:center;font-weight:700}
+tr.r-bad td{background:#fff3f3}
+.ex{margin-top:5px;padding:7px 10px;background:#fffbe8;border-left:3px solid #f0a31a;border-radius:6px;font-size:14px;line-height:1.5;color:#3a3220}
+.filter{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.filter button.on{background:var(--pri);color:#fff}
+table.review.only-bad tr:not(.r-bad){display:none}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700}
+.tag.ok{background:#d9f3e2;color:#1d7a40}.tag.bad{background:#fbdcdc;color:#a52323}.tag.skip{background:#eee;color:#666}
+.confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+@media print{body{background:#fff}.no-print,footer,.sub{display:none!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎯 Thử thách Tiếng Anh 12</h1>
+  <p class="sub">Đề số 1 · 50 câu trắc nghiệm · Mỗi câu đúng 0,2 điểm</p>
+
+  <section id="start" class="card">
+    <div class="row">
+      <div><label for="name">Họ và tên</label><input id="name" type="text" placeholder="VD: Nguyễn Văn An" autocomplete="off"></div>
+      <div><label for="cls">Lớp</label><input id="cls" type="text" placeholder="VD: 12A1" autocomplete="off"></div>
+      <div><label for="time">Thời gian làm bài</label>
+        <select id="time"><option value="45">45 phút</option><option value="60" selected>60 phút</option><option value="0">Không giới hạn</option></select></div>
+    </div>
+    <div class="rules"><b>Cách làm bài</b>
+      <ul>
+        <li>Bấm chọn đáp án A, B, C hoặc D (hoặc gõ phím A/B/C/D). Có thể đổi đáp án và quay lại câu trước bất cứ lúc nào.</li>
+        <li>Bảng số câu bên phải cho biết câu nào đã làm; bấm vào số để nhảy tới câu đó.</li>
+        <li>Làm xong bấm <b>Nộp bài</b> để xem điểm. Hết giờ, máy tự nộp bài.</li>
+      </ul>
+    </div>
+    <div class="center" style="margin-top:18px"><button class="btn btn-pri" id="btnStart">▶ Bắt đầu làm bài</button></div>
+    <p id="startErr" class="center" style="color:var(--bad);font-weight:700;min-height:20px"></p>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="hud">
+      <span class="pill">👤 <b id="hudName"></b></span>
+      <span class="pill">Đã làm <b id="hudDone">0</b>/50</span>
+      <span class="pill timer" id="hudTimer">⏱ <b id="timerT">--:--</b></span>
+      <button class="btn btn-sub" id="btnSubmit">Nộp bài</button>
+    </div>
+    <div class="progress"><div id="prog"></div></div>
+    <div class="layout">
+      <div class="stage" id="stage">
+        <div class="passage hidden" id="passage"></div>
+        <div class="qbox">
+          <span class="qnum" id="qnum">Câu 1</span>
+          <div class="instr" id="instr"></div>
+          <div class="qtext" id="qtext"></div>
+          <div class="opts" id="opts"></div>
+          <div class="nav">
+            <button class="btn btn-ghost" id="btnPrev">◀ Câu trước</button>
+            <button class="btn btn-pri" id="btnNext">Câu sau ▶</button>
+          </div>
+        </div>
+      </div>
+      <aside class="side">
+        <h4>Danh sách câu</h4>
+        <div class="legend">Ô xanh: đã chọn đáp án</div>
+        <div class="grid" id="grid"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <div class="center">
+      <div class="stars" id="stars"></div>
+      <div class="verdict" id="resTitle"></div>
+      <div style="color:var(--muted)" id="resWho"></div>
+      <div class="score-big" id="resScore">0</div>
+      <div style="color:var(--muted)">điểm / 10</div>
+      <div id="sendStat" style="margin:10px 0;font-weight:700"></div>
+      <button class="btn btn-sub hidden no-print" id="btnResend">↻ Gửi lại điểm cho cô</button>
+      <div class="stats">
+        <div class="stat">Câu đúng<b id="sOk">0</b></div>
+        <div class="stat">Câu sai<b id="sBad">0</b></div>
+        <div class="stat">Bỏ trống<b id="sSkip">0</b></div>
+        <div class="stat">Thời gian<b id="sTime" style="font-size:18px">0</b></div>
+      </div>
+      <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-pri" id="btnDl">⬇ Tải phiếu kết quả</button>
+        <button class="btn btn-ghost" id="btnCopy">📋 Sao chép kết quả</button>
+        <button class="btn btn-ghost" id="btnAgain">↻ Làm lại</button>
+      </div>
+    </div>
+    <h3 style="margin:22px 0 4px">Xem lại bài làm và giải thích đáp án</h3>
+    <div class="filter no-print"><button class="btn btn-ghost on" id="fAll">Tất cả 50 câu</button><button class="btn btn-ghost" id="fBad">Chỉ câu sai / bỏ trống</button></div>
+    <table class="review" id="revTable"><thead><tr><th style="width:50px">Câu</th><th>Nội dung</th><th style="width:66px">Em chọn</th><th style="width:66px">Đáp án</th><th style="width:80px">Kết quả</th></tr></thead><tbody id="revBody"></tbody></table>
+  </section>
+
+  <p class="center no-print" id="copyMsg" style="color:var(--ok);font-weight:700;min-height:20px"></p>
+  <footer>Nộp bài xong, điểm được tự động gửi cho giáo viên.</footer>
+</div>
+
+<div class="overlay hidden" id="confirm"><div class="modal">
+  <h3 style="margin-top:0">Nộp bài?</h3>
+  <p id="confirmMsg"></p>
+  <div style="display:flex;gap:10px;justify-content:center">
+    <button class="btn btn-ghost" id="cNo">Làm tiếp</button>
+    <button class="btn btn-sub" id="cYes">Nộp bài</button>
+  </div>
+</div></div>
+
+<script>
+const SB_URL="https://eweqobcthrsyekirtawn.supabase.co",SB_KEY="sb_publishable_e-EQFPCqLABlGNjEJcj50g_1kFQqdRc",EXAM="TA12-DE1";
+const I = {
+  mc:"Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+  syn:"Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s).",
+  ant:"Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s).",
+  arr:"Mark the letter A, B, C, or D to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text.",
+  read:"Read the passage and mark the letter A, B, C, or D to indicate the correct answer.",
+  ann:"Read the announcement and choose the option that best fits each numbered blank.",
+  cloze:"Read the passage and choose the option that best fits each numbered blank."
+};
+const B = "<span style='letter-spacing:1px'>__________</span>";
+
+const P1 = `<h3>THE CHANGING WORLD OF WORK</h3>
+<p>In the past, most people expected to stay with one employer for many years, often working a nine-to-five job until retirement. Today, the world of work looks very different. Advances in technology, globalisation and changing attitudes among young people have transformed the way people earn a living. <b>[I]</b></p>
+<p>One of the most noticeable changes is the rise of freelancing. Instead of working for a single company, freelancers offer their services to many clients, usually through online platforms. Graphic designers, translators and software developers are among the professionals who increasingly choose this path. <b>They</b> value the freedom to decide when, where and how much they work. However, freelancing is not without <b><u>drawbacks</u></b>. Freelancers do not receive perks such as health insurance or paid holidays, and their income can be irregular. <b>[II]</b></p>
+<p>Remote and hybrid work have also become common, especially since the COVID-19 pandemic. Many employees now spend part of the week at home and part at the office. Supporters argue that this arrangement saves commuting time and helps workers achieve a better work-life balance. Critics, on the other hand, worry that it can make employees feel isolated and <b><u>blur</u></b> the line between work and personal life. <b>[III]</b></p>
+<p>These changes mean that the skills employers look for are also shifting. <b><u>Qualifications alone are no longer enough.</u></b> Employers increasingly value soft skills such as communication, teamwork and problem-solving, as well as the ability to learn new technologies quickly. Young people who are willing to keep learning throughout their careers will be in a stronger position to succeed. <b>[IV]</b></p>
+<p>In short, the world of work is becoming more flexible but also less predictable. Those who adapt to it will find many opportunities that previous generations never had.</p>`;
+
+const P2 = `<h3>JOIN OUR GREEN CITY WEEKEND!</h3>
+<p>Do you want to make your neighbourhood cleaner and <span class="blank" data-b="40">(40) ______</span>? Join the Green City Weekend organised by the Youth Union this Saturday and Sunday!</p>
+<ul>
+<li>Help us <span class="blank" data-b="41">(41) ______</span> the riverbanks and parks in our district.</li>
+<li>Learn how to sort household waste and make compost from kitchen <span class="blank" data-b="42">(42) ______</span> such as fruit peels and vegetable scraps.</li>
+<li>Bring your old plastic bottles and exchange them for <span class="blank" data-b="43">(43) ______</span>.</li>
+<li>Participants <span class="blank" data-b="44">(44) ______</span> at least four hours will receive a certificate from the Youth Union.</li>
+</ul>
+<p>Please remember <span class="blank" data-b="45">(45) ______</span> your own water bottle to reduce plastic waste. Together, we can make a difference!</p>`;
+
+const P3 = `<h3>LIVING IN A MULTICULTURAL WORLD</h3>
+<p>Globalisation <span class="blank" data-b="46">(46) ______</span>. Thanks to the Internet and international travel, people can now easily learn about other cultures, try foreign food and celebrate festivals from different countries.</p>
+<p>In Viet Nam, for example, many young people enjoy K-pop music and Japanese anime, <span class="blank" data-b="47">(47) ______</span>. International food chains can be found in most big cities, and dishes such as pizza and sushi have become part of everyday life.</p>
+<p>However, cultural exchange is a two-way process. Vietnamese culture is also spreading around the world. Phở and bánh mì, <span class="blank" data-b="48">(48) ______</span>, are now served in restaurants from London to New York.</p>
+<p>Some people worry that globalisation may cause young people to lose their cultural identity. <span class="blank" data-b="49">(49) ______</span>. Learning about other cultures can actually help us appreciate our own traditions more deeply.</p>
+<p>Therefore, <span class="blank" data-b="50">(50) ______</span>, so that we can enjoy the benefits of a multicultural world while still keeping our roots.</p>`;
+
+// [instr, text, [A,B,C,D], answer, passage, long?]
+const Q = [
+ [I.mc,`To cut down on plastic waste, we should bring ${B} bags when we go shopping.`,["single-use","disposable","reusable","harmful"],"C"],
+ [I.mc,`Fruit peels and vegetable scraps can be turned into ${B} to enrich the soil in your garden.`,["packaging","compost","cardboard","landfill"],"B"],
+ [I.mc,`Rapid ${B} has turned many quiet villages into crowded towns with high-rise buildings.`,["deforestation","decoration","sustainability","urbanisation"],"D"],
+ [I.mc,`Many city ${B} living in small, crowded apartments wish they had more green space around their homes.`,["dwellers","visitors","farmers","tourists"],"A"],
+ [I.mc,`The ${B} of a city includes its roads, bridges, water supply and power lines.`,["high-rise","facility","infrastructure","economy"],"C"],
+ [I.mc,`Employees who achieve excellent results may receive a ${B} at the end of the year.`,["fine","bonus","debt","vacancy"],"B"],
+ [I.mc,`She decided to work as a ${B} so that she could choose her own projects and working hours.`,["freelancer","employer","receptionist","manager"],"A"],
+ [I.mc,`Before the interview, make sure your CV clearly shows your ${B} and work experience.`,["uniforms","perks","complaints","qualifications"],"D"],
+ [I.mc,`Marie Curie is widely ${B} for her pioneering research on radioactivity.`,["admired","ignored","defeated","forgotten"],"A"],
+ [I.mc,`Many international students experience culture ${B} when they first arrive in a new country.`,["heritage","identity","shock","diversity"],"C"],
+ [I.syn,`The old factory <b><u>emits</u></b> a large amount of toxic smoke into the air every day.`,["releases","absorbs","collects","reduces"],"A"],
+ [I.syn,`Many young people move to big cities to <b><u>seek</u></b> better job opportunities.`,["create","offer","look for","refuse"],"C"],
+ [I.ant,`Rural areas may lack modern facilities, but life there is <b><u>peaceful</u></b>.`,["quiet","hectic","calm","pleasant"],"B"],
+ [I.ant,`Plastic waste in the ocean is extremely <b><u>harmful</u></b> to marine animals.`,["dangerous","toxic","damaging","beneficial"],"D"],
+ [I.mc,`We should ${B} the amount of electricity we use by turning off lights when we leave a room.`,["run out of","look after","put up with","cut down on"],"D"],
+ [I.mc,`Since joining the company last year, the new manager has ${B} many extra responsibilities.`,["applied for","taken on","given up","turned down"],"B"],
+ [I.mc,`Many green campaigns aim to raise people's ${B} of environmental problems.`,["aware","awareness","unaware","awaken"],"B"],
+ [I.mc,`Solar energy is a ${B} source of power, so it will never run out.`,["renew","renewal","renewably","renewable"],"D"],
+ [I.mc,`Many young people from the countryside find it hard to adapt ${B} the fast pace of city life.`,["with","about","to","of"],"C"],
+ [I.mc,`The successful candidate will be responsible ${B} answering phone calls and scheduling meetings.`,["for","with","of","on"],"A"],
+ [I.mc,`Choose the sentence closest in meaning to: <i>“I last visited my hometown three years ago.”</i>`,["I didn't visit my hometown for three years.","I have visited my hometown for three years.","I haven't visited my hometown for three years.","It's three years since I haven't visited my hometown."],"C",null,1],
+ [I.mc,`Choose the sentence closest in meaning to: <i>“This is the first time she has worked as a volunteer.”</i>`,["She worked as a volunteer for the first time before.","She has never worked as a volunteer before.","She had never worked as a volunteer.","She has worked as a volunteer many times before."],"B",null,1],
+ [I.mc,`Since the new metro line opened, traffic in the city centre ${B} considerably.`,["decreases","decreased","is decreasing","has decreased"],"D"],
+ [I.mc,`The ${B} the city grows, the ${B} problems it has to deal with.`,["most – most","much – many","more – much","more – more"],"D"],
+ [I.mc,`The ${B} we recycle, the ${B} waste ends up in landfills.`,["more – less","more – fewer","much – less","most – least"],"A"],
+ [I.mc,`Choose the sentence closest in meaning to: <i>“If cities have more green spaces, residents feel happier.”</i>`,["The more green spaces cities have, the more happy residents feel.","The most green spaces cities have, the happiest residents feel.","The more green spaces cities have, the happier residents feel.","The more cities have green spaces, the residents feel happier."],"C",null,1],
+ [I.mc,`Many factories have switched to solar power, ${B} helps reduce carbon emissions.`,["that","which","what","it"],"B"],
+ [I.arr,`<div class="lines"><div>a. Lan: Not yet. Is it difficult to do?</div><div>b. Minh: Have you ever made compost from kitchen waste, Lan?</div><div>c. Minh: Not at all. You just need fruit peels, dry leaves and a container.</div></div>`,["a – b – c","b – c – a","c – a – b","b – a – c"],"D"],
+ [I.arr,`<div class="lines"><div>a. Hoa: What kind of part-time job are you looking for, Nam?</div><div>b. Nam: I'm thinking of applying for a job at the bookshop near our school.</div><div>c. Hoa: That sounds great. Have you sent them your CV yet?</div><div>d. Nam: Not yet. I'm still updating it with my volunteer experience.</div><div>e. Hoa: Good luck! I hope you get the job.</div></div>`,["a – c – b – d – e","a – b – c – d – e","b – a – c – e – d","a – b – d – c – e"],"B"],
+ [I.arr,`<div class="lines"><div>a. As a result, the demand for housing has risen sharply, and many people now live in crowded conditions.</div><div>b. Urbanisation is happening at a rapid rate in many developing countries.</div><div>c. Every year, millions of people leave rural areas and move to cities in search of jobs and better services.</div><div>d. To deal with these problems, governments need to invest more in affordable housing and public transport.</div><div>e. In addition, the growing number of vehicles has caused serious traffic jams and air pollution.</div></div>`,["b – c – a – e – d","c – b – a – d – e","b – a – c – e – d","b – e – c – a – d"],"A"],
+ [I.arr,`<div class="lines"><div><i>Dear Mai,</i></div><div>a. Last weekend, our class organised a “Green Sunday” to clean up the beach near my house.</div><div>b. I'm writing to tell you about an interesting activity I took part in recently.</div><div>c. Why don't you start a similar project at your school? Let me know what you think!</div><div>d. We collected more than fifty bags of plastic waste, and I realised how much rubbish people leave behind.</div><div>e. Since then, I have tried to cut down on single-use plastics in my daily life.</div><div><i>Best wishes, Lan</i></div></div>`,["a – b – d – e – c","b – d – a – e – c","b – a – e – d – c","b – a – d – e – c"],"D"],
+ [I.read,`Which of the following is NOT mentioned in paragraph 1 as a reason for the changes in the world of work?`,["advances in technology","globalisation","young people's changing attitudes","a higher retirement age"],"D",P1],
+ [I.read,`The word <b><u>drawbacks</u></b> in paragraph 2 is OPPOSITE in meaning to ${B}.`,["disadvantages","advantages","problems","risks"],"B",P1],
+ [I.read,`The word <b>They</b> in paragraph 2 refers to ${B}.`,["clients","online platforms","professionals who choose freelancing","single companies"],"C",P1],
+ [I.read,`The word <b><u>blur</u></b> in paragraph 3 is CLOSEST in meaning to ${B}.`,["make unclear","strengthen","separate","widen"],"A",P1],
+ [I.read,`Which of the following best paraphrases the underlined sentence in paragraph 4?`,["Employers no longer care about job applicants' qualifications.","Qualifications are more important than soft skills.","Young people should stop studying for qualifications.","Having qualifications is necessary but not sufficient to get a job."],"D",P1,1],
+ [I.read,`Where in the passage does the following sentence best fit?<br><i>“As a result, many of them have to save carefully for periods when there is little work.”</i>`,["[I]","[II]","[III]","[IV]"],"B",P1],
+ [I.read,`Which of the following is TRUE according to the passage?`,["Freelancers receive health insurance from their clients.","Hybrid workers do all of their work at home.","Critics believe remote work may make employees feel lonely.","Soft skills are less valued by employers than before."],"C",P1,1],
+ [I.read,`Which of the following can be inferred from the passage?`,["Lifelong learning will be important for future workers.","Nine-to-five jobs will disappear completely.","Freelancers always earn more than office workers.","Remote work has no disadvantages at all."],"A",P1,1],
+ [I.ann,`Choose the best option for blank <b>(40)</b>.`,["green","greener","greenest","greenly"],"B",P2],
+ [I.ann,`Choose the best option for blank <b>(41)</b>.`,["clean up","take off","give up","run out"],"A",P2],
+ [I.ann,`Choose the best option for blank <b>(42)</b>.`,["packages","landfills","leftovers","containers"],"C",P2],
+ [I.ann,`Choose the best option for blank <b>(43)</b>.`,["small potted beautiful plants","beautiful small potted plants","potted beautiful small plants","small beautiful potted plants"],"B",P2,1],
+ [I.ann,`Choose the best option for blank <b>(44)</b>.`,["work","are working","who works","working"],"D",P2],
+ [I.ann,`Choose the best option for blank <b>(45)</b>.`,["bringing","bring","brought","to bring"],"D",P2],
+ [I.cloze,`Choose the best option for blank <b>(46)</b>.`,["has made the world a smaller and more connected place","making the world smaller and more connected","which has connected people around the world","the world has become more connected than ever"],"A",P3,1],
+ [I.cloze,`Choose the best option for blank <b>(47)</b>.`,["which they help them learn more about Asian cultures","and festivals like Halloween are also widely celebrated","but they know nothing about foreign cultures","who want to visit these countries one day"],"B",P3,1],
+ [I.cloze,`Choose the best option for blank <b>(48)</b>.`,["that are popular foods in Viet Nam","being cooked only by foreign chefs","two of the most famous Vietnamese dishes","which they are loved by many tourists"],"C",P3,1],
+ [I.cloze,`Choose the best option for blank <b>(49)</b>.`,["As a result, they forget all their traditions","For example, phở is popular abroad","This is why people should stop travelling","Nevertheless, this does not have to be the case"],"D",P3,1],
+ [I.cloze,`Choose the best option for blank <b>(50)</b>.`,["young people should be encouraged to respect other cultures and preserve their own","respecting other cultures and preserving our own","which young people should respect other cultures","other cultures should be respected by preserving"],"A",P3,1]
+];
+const L = ["A","B","C","D"];
+const EX=[
+"<b>reusable</b> = có thể dùng lại nhiều lần. Muốn giảm rác thải nhựa thì phải mang túi dùng nhiều lần; single-use / disposable (dùng một lần) đi ngược mục đích, harmful (có hại) sai nghĩa.",
+"<b>compost</b> = phân ủ hữu cơ. Vỏ trái cây, rau thừa được ủ thành phân bón cho đất. packaging = bao bì, cardboard = bìa các-tông, landfill = bãi chôn rác.",
+"<b>urbanisation</b> = đô thị hóa: làng quê yên tĩnh biến thành thị trấn đông đúc, nhiều nhà cao tầng. deforestation = phá rừng, decoration = trang trí, sustainability = tính bền vững.",
+"<b>city dwellers</b> = cư dân thành phố (người sống lâu dài trong căn hộ). visitors / tourists chỉ ghé thăm, farmers (nông dân) không hợp ngữ cảnh thành phố.",
+"<b>infrastructure</b> = cơ sở hạ tầng, gồm đường sá, cầu, cấp nước, đường điện. facility = một tiện ích riêng lẻ, economy = nền kinh tế.",
+"<b>bonus</b> = tiền thưởng cho nhân viên làm tốt. fine = tiền phạt, debt = khoản nợ, vacancy = vị trí còn trống.",
+"<b>freelancer</b> = người làm nghề tự do, tự chọn dự án và giờ làm. employer = chủ, receptionist = lễ tân, manager = quản lý đều làm theo giờ của công ty.",
+"<b>qualifications</b> = bằng cấp, trình độ chuyên môn, luôn đi cùng work experience trong CV. uniforms = đồng phục, perks = phúc lợi, complaints = lời phàn nàn.",
+"<b>be admired for</b> = được ngưỡng mộ vì. Marie Curie nổi tiếng với nghiên cứu tiên phong, nên các từ mang nghĩa tiêu cực (ignored, defeated, forgotten) đều sai.",
+"<b>culture shock</b> = sốc văn hóa, cụm từ cố định chỉ cảm giác bỡ ngỡ khi đến một nền văn hóa mới.",
+"<b>emit</b> = thải ra, phát ra ≈ <b>release</b>. absorb = hấp thụ, collect = thu gom, reduce = giảm.",
+"<b>seek</b> = tìm kiếm ≈ <b>look for</b>. create = tạo ra, offer = đưa ra, refuse = từ chối.",
+"<b>peaceful</b> (yên bình) trái nghĩa với <b>hectic</b> (bận rộn, náo nhiệt). quiet, calm, pleasant đều gần nghĩa với peaceful.",
+"<b>harmful</b> (có hại) trái nghĩa với <b>beneficial</b> (có lợi). dangerous, toxic, damaging đều đồng nghĩa với harmful.",
+"<b>cut down on</b> = cắt giảm (lượng điện dùng). run out of = hết, cạn; look after = chăm sóc; put up with = chịu đựng.",
+"<b>take on</b> (responsibilities) = đảm nhận thêm trách nhiệm. apply for = nộp đơn xin, give up = từ bỏ, turn down = từ chối.",
+"Sau sở hữu cách <i>people's</i> cần một <b>danh từ</b> → <b>awareness</b>. Cụm <i>raise awareness of</i> = nâng cao nhận thức về. aware / unaware là tính từ, awaken là động từ.",
+"Trước danh từ <i>source</i> cần <b>tính từ</b> → <b>renewable</b> (có thể tái tạo). renew là động từ, renewal là danh từ, renewably là trạng từ.",
+"Giới từ đi với <i>adapt</i>: <b>adapt to</b> sth = thích nghi với điều gì.",
+"Cấu trúc <b>be responsible for</b> + V-ing/N = chịu trách nhiệm về.",
+"<i>S + last + V2 + khoảng thời gian + ago</i> = <b>S + haven't/hasn't + V3 + for + khoảng thời gian</b>. A sai thì, B sai nghĩa, D sai vì sau <i>It's ... since</i> không dùng phủ định.",
+"<i>This is the first time S have/has V3</i> = <b>S have/has never V3 before</b>. C dùng sai thì (quá khứ hoàn thành), A và D sai nghĩa.",
+"<i>Since + mệnh đề quá khứ đơn</i> thì mệnh đề chính dùng <b>hiện tại hoàn thành</b> → <b>has decreased</b>.",
+"So sánh kép: <b>The + so sánh hơn ..., the + so sánh hơn ...</b>. <i>grows</i> → the more; <i>problems</i> là danh từ đếm được → the more problems.",
+"So sánh kép: <b>The more</b> we recycle, <b>the less</b> waste... <i>waste</i> là danh từ không đếm được nên dùng <b>less</b>, không dùng fewer.",
+"<i>happy</i> là tính từ ngắn → so sánh hơn là <b>happier</b> (không dùng more happy). Cấu trúc đúng: <b>The more</b> green spaces cities have, <b>the happier</b> residents feel.",
+"<b>which</b> đứng sau dấu phẩy, thay cho cả mệnh đề phía trước (việc chuyển sang năng lượng mặt trời). <i>that</i> không dùng sau dấu phẩy; <i>what</i> và <i>it</i> sai ngữ pháp.",
+"<b>b – a – c</b>: Minh hỏi Lan đã từng ủ phân chưa → Lan trả lời <i>Not yet</i> và hỏi có khó không → Minh trả lời <i>Not at all</i> và hướng dẫn.",
+"<b>a – b – c – d – e</b>: Hoa hỏi tìm việc gì → Nam trả lời (hiệu sách) → Hoa hỏi đã gửi CV chưa → Nam: <i>Not yet</i>, đang cập nhật → Hoa chúc may mắn.",
+"<b>b – c – a – e – d</b>: giới thiệu chủ đề đô thị hóa (b) → nguyên nhân: người dân rời nông thôn (c) → hệ quả 1 <i>As a result</i>: nhà ở (a) → hệ quả 2 <i>In addition</i>: giao thông, ô nhiễm (e) → giải pháp <i>To deal with these problems</i> (d).",
+"<b>b – a – d – e – c</b>: nêu lý do viết thư (b) → kể hoạt động <i>Green Sunday</i> (a) → kết quả thu gom rác (d) → thay đổi bản thân <i>Since then</i> (e) → lời gợi ý cuối thư (c).",
+"Đoạn 1 nêu 3 nguyên nhân: advances in technology, globalisation, changing attitudes among young people. Bài <b>không nhắc</b> đến việc tuổi nghỉ hưu cao hơn → <b>D</b>.",
+"<b>drawbacks</b> = nhược điểm, bất lợi → trái nghĩa là <b>advantages</b> (ưu điểm). disadvantages, problems, risks đều gần nghĩa.",
+"<b>They</b> thay cho danh từ ngay trước: <i>the professionals who increasingly choose this path</i> – những người chọn làm nghề tự do; chính họ coi trọng sự tự do về thời gian, địa điểm làm việc.",
+"<b>blur the line</b> = làm mờ ranh giới (giữa công việc và cuộc sống riêng) → <b>make unclear</b>. strengthen = củng cố, separate = tách ra, widen = mở rộng.",
+"<i>Qualifications alone are no longer enough</i> = chỉ có bằng cấp thôi thì không còn đủ → bằng cấp <b>cần nhưng chưa đủ</b>. A, C sai vì bài không nói bằng cấp vô giá trị; B ngược ý.",
+"Câu cần điền nói “nhiều người trong số họ phải tiết kiệm cho lúc ít việc” – nối tiếp ý <i>their income can be irregular</i> ở cuối đoạn 2 → vị trí <b>[II]</b>; <i>them</i> = freelancers.",
+"Đoạn 3: <i>Critics ... worry that it can make employees feel isolated</i> (isolated ≈ lonely) → <b>C</b>. A sai (freelancer không có bảo hiểm), B sai (chỉ một phần tuần ở nhà), D sai (kỹ năng mềm ngày càng được coi trọng).",
+"Đoạn 4: <i>Young people who are willing to keep learning throughout their careers will be in a stronger position</i> → suy ra <b>học tập suốt đời</b> rất quan trọng. B, C, D quá tuyệt đối và không có trong bài.",
+"Song song với <i>cleaner</i> (so sánh hơn) qua liên từ <i>and</i> → <b>greener</b>: make your neighbourhood cleaner and greener.",
+"<b>clean up</b> = dọn sạch (bờ sông, công viên). take off = cất cánh/cởi ra, give up = từ bỏ, run out = cạn kiệt.",
+"<b>leftovers</b> = đồ ăn thừa; kitchen leftovers như vỏ trái cây, rau thừa dùng để ủ phân. packages, containers là bao bì, hộp đựng; landfills là bãi rác.",
+"Trật tự tính từ <b>OSASCOMP</b>: Opinion (beautiful) → Size (small) → loại/mục đích (potted) → danh từ (plants) → <b>beautiful small potted plants</b>.",
+"Rút gọn mệnh đề quan hệ chủ động: Participants <i>who work</i> → Participants <b>working</b>. C sai vì <i>who works</i> không hòa hợp với chủ ngữ số nhiều; A, B làm câu có hai động từ chính.",
+"<b>remember to V</b> = nhớ phải làm (việc chưa làm) → nhớ mang theo bình nước. <i>remember V-ing</i> = nhớ đã làm việc gì trong quá khứ.",
+"Câu thiếu <b>động từ chính</b> cho chủ ngữ <i>Globalisation</i> → <b>has made the world a smaller and more connected place</b>. B (V-ing), C (mệnh đề quan hệ) không làm vị ngữ được; D tạo ra hai mệnh đề mà không có liên từ.",
+"Dùng <b>and</b> để nối thêm một mệnh đề độc lập cùng ý (văn hóa nước ngoài được yêu thích ở Việt Nam): <i>and festivals like Halloween are also widely celebrated</i>. A thừa <i>them</i>, C mâu thuẫn với ý câu, D dùng <i>who</i> không hợp vì đứng sau music/anime.",
+"Cần một <b>cụm đồng vị</b> giải thích cho <i>Phở and bánh mì</i>: <b>two of the most famous Vietnamese dishes</b>. A sai vì <i>that</i> không đứng sau dấu phẩy, B sai nghĩa, D thừa <i>they</i>.",
+"Câu trước nêu nỗi lo mất bản sắc, câu sau lại nói tìm hiểu văn hóa khác giúp trân trọng truyền thống mình → cần ý đối lập: <b>Nevertheless, this does not have to be the case</b> (tuy nhiên, điều đó không nhất thiết xảy ra).",
+"Sau <i>Therefore,</i> cần một <b>mệnh đề đầy đủ chủ ngữ + động từ</b>: <b>young people should be encouraged to respect other cultures and preserve their own</b>. B thiếu chủ ngữ và động từ chính, C dùng sai <i>which</i>, D sai nghĩa."
+];
+
+
+
+const $=id=>document.getElementById(id);
+let st=null,timerId=null;
+function show(id){["start","game","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0)}
+function tone(f,d,delay=0){try{window._ac=window._ac||new (window.AudioContext||window.webkitAudioContext)();const ac=window._ac,o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+
+$("btnStart").onclick=()=>{
+  const name=$("name").value.trim(),cls=$("cls").value.trim();
+  if(!name||!cls){$("startErr").textContent="Em hãy nhập đầy đủ họ tên và lớp nhé.";return}
+  $("startErr").textContent="";
+  st={name,cls,i:0,ans:Array(Q.length).fill(null),t0:Date.now(),t1:null,limit:+$("time").value*60};
+  $("hudName").textContent=name+" – "+cls;
+  $("grid").innerHTML=Q.map((_,k)=>`<button data-k="${k}">${k+1}</button>`).join("");
+  $("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.i=+b.dataset.k;render()});
+  show("game");render();startTimer();
+};
+
+function startTimer(){
+  clearInterval(timerId);
+  const T=$("timerT");
+  if(!st.limit){T.textContent="Không giới hạn";return}
+  const end=st.t0+st.limit*1000;
+  const tick=()=>{const left=Math.max(0,Math.round((end-Date.now())/1000));
+    T.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+    $("hudTimer").classList.toggle("low",left<=300);
+    if(left<=0){clearInterval(timerId);finish()}};
+  tick();timerId=setInterval(tick,500);
+}
+
+let lastPassage=null;
+function render(){
+  const k=st.i,q=Q[k];
+  $("qnum").textContent="Câu "+(k+1);$("instr").textContent=q[0];$("qtext").innerHTML=q[1];
+  const pas=$("passage");
+  if(q[4]){
+    if(lastPassage!==q[4]){pas.innerHTML=q[4];lastPassage=q[4];pas.scrollTop=0}
+    pas.querySelectorAll(".blank").forEach(b=>{const on=+b.dataset.b===k+1;b.classList.toggle("now",on);if(on)b.scrollIntoView({block:"nearest"})});
+    pas.classList.remove("hidden");$("stage").classList.add("has-passage");
+  }else{pas.classList.add("hidden");lastPassage=null;$("stage").classList.remove("has-passage")}
+  const o=$("opts");o.className="opts"+(q[5]?" long":"");
+  o.innerHTML=q[2].map((t,j)=>`<button class="opt${st.ans[k]===L[j]?" sel":""}" data-k="${L[j]}"><span class="k">${L[j]}</span><span>${t}</span></button>`).join("");
+  o.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  $("btnPrev").disabled=k===0;
+  $("btnNext").textContent=k===Q.length-1?"Nộp bài ✔":"Câu sau ▶";
+  $("grid").querySelectorAll("button").forEach((b,j)=>{b.classList.toggle("cur",j===k);b.classList.toggle("done",!!st.ans[j])});
+  const done=st.ans.filter(Boolean).length;
+  $("hudDone").textContent=done;$("prog").style.width=(done/Q.length*100)+"%";
+}
+function pick(letter){st.ans[st.i]=letter;tone(700,.08);render()}
+$("btnPrev").onclick=()=>{if(st.i>0){st.i--;render()}};
+$("btnNext").onclick=()=>{if(st.i<Q.length-1){st.i++;render()}else askSubmit()};
+$("btnSubmit").onclick=askSubmit;
+function askSubmit(){
+  const left=st.ans.filter(a=>!a).length;
+  $("confirmMsg").textContent=left?`Em còn ${left} câu chưa làm. Em có chắc muốn nộp bài không?`:"Em đã làm đủ 50 câu. Nộp bài để xem điểm nhé!";
+  $("confirm").classList.remove("hidden");
+}
+$("cNo").onclick=()=>$("confirm").classList.add("hidden");
+$("cYes").onclick=()=>{$("confirm").classList.add("hidden");finish()};
+document.addEventListener("keydown",e=>{
+  if(!st||$("game").classList.contains("hidden")||!$("confirm").classList.contains("hidden"))return;
+  if(e.target.tagName==="INPUT")return;
+  const key=e.key.toUpperCase();
+  if(L.includes(key))pick(key);
+  else if(e.key==="ArrowRight")$("btnNext").click();
+  else if(e.key==="ArrowLeft")$("btnPrev").click();
+});
+
+function fmtTime(ms){const s=Math.round(ms/1000);return Math.floor(s/60)+" phút "+(s%60)+" giây"}
+function calc(){let ok=0,bad=0,skip=0;Q.forEach((q,k)=>{const a=st.ans[k];if(a===q[3])ok++;else if(a)bad++;else skip++});return{ok,bad,skip,score:Math.round(ok*20)/100}}
+function finish(){
+  if(st.t1)return;
+  clearInterval(timerId);st.t1=Date.now();
+  const r=calc();
+  $("resWho").textContent=st.name+" – Lớp "+st.cls;
+  $("resScore").textContent=r.score.toLocaleString("vi-VN");
+  $("sOk").textContent=r.ok;$("sBad").textContent=r.bad;$("sSkip").textContent=r.skip;$("sTime").textContent=fmtTime(st.t1-st.t0);
+  const n=r.score>=9?5:r.score>=8?4:r.score>=6.5?3:r.score>=5?2:1;
+  $("stars").textContent="★".repeat(n)+"☆".repeat(5-n);
+  $("resTitle").textContent=r.score>=9?"🏆 Xuất sắc!":r.score>=8?"🌟 Giỏi lắm!":r.score>=6.5?"👍 Khá tốt!":r.score>=5?"🙂 Đạt yêu cầu":"💪 Cố gắng hơn nhé!";
+  if(r.score>=8){confetti();[523,659,784,1047].forEach((f,i)=>tone(f,.3,i*.12))}
+  $("revBody").innerHTML=Q.map((q,k)=>{
+    const a=st.ans[k],ok=a===q[3];
+    const tag=ok?'<span class="tag ok">Đúng</span>':a?'<span class="tag bad">Sai</span>':'<span class="tag skip">Bỏ trống</span>';
+    const plain=q[1].replace(/<div class="lines">[\s\S]*<\/div>/,"(Sắp xếp câu / hội thoại)").replace(/<br>/g," ").replace(/<[^>]+>/g,"").replace(/_{3,}/g,"____");
+    return `<tr class="${ok?"":"r-bad"}"><td class="c">${k+1}</td><td>${plain}<br><small style="color:#2e7d4f;font-weight:700">✔ Đáp án ${q[3]}. ${q[2][L.indexOf(q[3])]}</small><div class="ex">💡 ${EX[k]}</div></td><td class="c">${a||"–"}</td><td class="c">${q[3]}</td><td>${tag}</td></tr>`;
+  }).join("");
+  show("result");sendResult();
+}
+async function sendResult(){
+  if(st.sent)return;
+  const el=$("sendStat");el.style.color="var(--muted)";el.textContent="⏳ Đang gửi điểm cho cô...";$("btnResend").classList.add("hidden");
+  try{
+    const res=await fetch(SB_URL+"/rest/v1/rpc/submit_exam",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},
+      body:JSON.stringify({p_code:EXAM,p_name:st.name,p_class:st.cls,p_answers:st.ans.map(a=>a||"-").join(""),p_duration:Math.round((st.t1-st.t0)/1000)})});
+    if(!res.ok)throw new Error(await res.text());
+    st.sent=true;el.style.color="var(--ok)";el.textContent="✅ Đã gửi điểm cho cô thành công.";
+  }catch(e){el.style.color="var(--bad)";el.textContent="⚠ Chưa gửi được điểm (kiểm tra mạng). Bấm nút bên dưới để gửi lại.";$("btnResend").classList.remove("hidden")}
+}
+$("btnResend").onclick=sendResult;
+function confetti(){const c=["#4f8cff","#ff8a1f","#22a05a","#ffd54a","#d64545","#7c5cff"];for(let i=0;i<120;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=c[i%c.length];d.style.animationDuration=(2.5+Math.random()*2.5)+"s";d.style.animationDelay=Math.random()*1.2+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}}
+function resultText(){
+  const r=calc(),d=new Date(st.t1);
+  let s="PHIẾU KẾT QUẢ – THỬ THÁCH TIẾNG ANH 12 – ĐỀ SỐ 1\n==================================================\n";
+  s+="Họ và tên : "+st.name+"\nLớp       : "+st.cls+"\nNgày làm  : "+d.toLocaleString("vi-VN")+"\nThời gian : "+fmtTime(st.t1-st.t0)+"\n\n";
+  s+="ĐIỂM: "+r.score.toLocaleString("vi-VN")+" / 10\nĐúng: "+r.ok+"   Sai: "+r.bad+"   Bỏ trống: "+r.skip+"\n\nCâu | Chọn | Đáp án | Kết quả\n";
+  Q.forEach((q,k)=>{const a=st.ans[k];s+=String(k+1).padStart(3)+" |  "+(a||"-")+"   |   "+q[3]+"    | "+(a===q[3]?"Đúng":a?"Sai":"Bỏ trống")+"\n"});
+  return s;
+}
+$("btnCopy").onclick=async()=>{
+  const r=calc(),short=st.name+" – "+st.cls+": "+r.score.toLocaleString("vi-VN")+" điểm ("+r.ok+"/50 câu đúng)\n\n"+resultText();
+  try{await navigator.clipboard.writeText(short);$("copyMsg").textContent="Đã sao chép! Em dán (Ctrl+V) vào Zalo/tin nhắn gửi cô nhé.";}
+  catch(e){$("copyMsg").textContent="Máy không cho sao chép tự động – em chụp màn hình kết quả gửi cô nhé.";}
+};
+$("fAll").onclick=()=>{$("revTable").classList.remove("only-bad");$("fAll").classList.add("on");$("fBad").classList.remove("on")};
+$("fBad").onclick=()=>{$("revTable").classList.add("only-bad");$("fBad").classList.add("on");$("fAll").classList.remove("on")};
+$("btnAgain").onclick=()=>{st=null;show("start")};
+$("btnDl").onclick=()=>{
+  const safe=(st.name+"_"+st.cls).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^\w-]+/g,"_");
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+resultText()],{type:"text/plain;charset=utf-8"}));
+  a.download="KetQua_De1_"+safe+".txt";document.body.appendChild(a);a.click();a.remove();}catch(e){}
+  $("copyMsg").textContent="Nếu không thấy file tải về, em bấm “Sao chép kết quả” hoặc chụp màn hình nhé.";
+};
+</script>
+</body>
+</html>

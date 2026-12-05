@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bảng điểm – Giáo viên</title>
+<style>
+:root{color-scheme:light;--ink:#1b2333;--muted:#667085;--pri:#2b5cd6;--pri2:#1e46ad;--ok:#22a05a;--bad:#d64545;--line:#dfe5f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#eef3fb}
+.wrap{max-width:1200px;margin:0 auto;padding:18px 14px 40px}
+h1{margin:4px 0 14px;color:var(--pri2);font-size:clamp(22px,3.5vw,32px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(30,60,120,.08);margin-bottom:16px}
+.hidden{display:none!important}
+input,select{padding:10px 12px;font-size:16px;border:2px solid var(--line);border-radius:10px}
+input:focus,select:focus{outline:none;border-color:var(--pri)}
+.btn{border:none;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.btn-pri{background:var(--pri);color:#fff}.btn-ghost{background:#e9eef8;color:var(--ink)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#f2f6ff;border-radius:12px;padding:10px 14px}
+.stat small{color:var(--muted)} .stat b{display:block;font-size:26px;color:var(--pri2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+th{background:#f5f7fc;cursor:pointer;user-select:none;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sc{font-weight:800}.sc.hi{color:var(--ok)}.sc.lo{color:var(--bad)}
+.scroll{overflow-x:auto}
+.del{background:none;border:none;color:var(--bad);cursor:pointer;font-size:16px}
+.dist{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:8px}
+.dist div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted)}
+.dist span{display:block;width:100%;background:linear-gradient(#6f9bff,#2b5cd6);border-radius:6px 6px 0 0;min-height:2px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:8px}
+.qgrid div{border-radius:8px;padding:6px;text-align:center;font-size:13px;font-weight:700}
+.msg{font-weight:700;min-height:20px}
+.err{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📊 Bảng điểm học sinh – Giáo viên</h1>
+
+  <section class="card" id="login">
+    <div class="bar">
+      <select id="exam"><option value="TA12-DE1">Tiếng Anh 12 – Đề số 1</option></select>
+      <input id="pass" type="password" placeholder="Mật khẩu giáo viên" style="flex:1;min-width:200px">
+      <button class="btn btn-pri" id="btnLogin">Xem bảng điểm</button>
+    </div>
+    <p class="msg err" id="loginErr"></p>
+  </section>
+
+  <div id="main" class="hidden">
+    <section class="card">
+      <div class="bar" style="justify-content:space-between">
+        <div class="bar">
+          <select id="fClass"><option value="">Tất cả các lớp</option></select>
+          <input id="fName" type="text" placeholder="Tìm tên học sinh">
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="fBest"> Chỉ lấy lần làm điểm cao nhất của mỗi em</label>
+        </div>
+        <div class="bar">
+          <button class="btn btn-ghost" id="btnReload">↻ Tải lại</button>
+          <button class="btn btn-pri" id="btnCsv">⬇ Xuất Excel (CSV)</button>
+        </div>
+      </div>
+      <p class="msg" id="info" style="color:var(--muted)"></p>
+      <div class="stats">
+        <div class="stat"><small>Số bài nộp</small><b id="kN">0</b></div>
+        <div class="stat"><small>Điểm trung bình</small><b id="kAvg">–</b></div>
+        <div class="stat"><small>Cao nhất</small><b id="kMax">–</b></div>
+        <div class="stat"><small>Thấp nhất</small><b id="kMin">–</b></div>
+        <div class="stat"><small>Từ 5 điểm trở lên</small><b id="kPass">–</b></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin:0">Danh sách bài làm</h3>
+      <div class="scroll"><table>
+        <thead><tr>
+          <th data-s="i">STT</th><th data-s="student_name">Họ và tên</th><th data-s="class_name">Lớp</th>
+          <th data-s="score">Điểm ▾</th><th data-s="correct">Đúng</th><th data-s="wrong">Sai</th><th data-s="blank">Trống</th>
+          <th data-s="duration_sec">Thời gian</th><th data-s="created_at">Nộp lúc</th><th></th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin:0">Phổ điểm</h3>
+      <div class="dist" id="dist"></div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin:0">Tỉ lệ làm đúng từng câu</h3>
+      <p style="color:var(--muted);margin:4px 0 0;font-size:14px">Ô càng đỏ thì càng nhiều em làm sai, cô nên chữa kỹ những câu này.</p>
+      <div class="qgrid" id="qgrid"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const SB_URL="https://eweqobcthrsyekirtawn.supabase.co",SB_KEY="sb_publishable_e-EQFPCqLABlGNjEJcj50g_1kFQqdRc";
+const KEYS={"TA12-DE1":"CBDACBADACACBDDBBDCACBDDACBDBADDBCADBCABACBDDABCDA"};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let rows=[],sortKey="score",sortDir=-1,pass="";
+
+async function rpc(fn,body){
+  const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify(body)});
+  if(!r.ok){let m=await r.text();try{m=JSON.parse(m).message||m}catch(e){}throw new Error(m)}
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+async function load(){
+  $("info").textContent="Đang tải...";
+  rows=await rpc("admin_results",{p_pass:pass,p_code:$("exam").value});
+  const cls=[...new Set(rows.map(r=>r.class_name))].sort();
+  const cur=$("fClass").value;
+  $("fClass").innerHTML='<option value="">Tất cả các lớp</option>'+cls.map(c=>`<option ${c===cur?"selected":""}>${esc(c)}</option>`).join("");
+  $("info").textContent="Cập nhật lúc "+new Date().toLocaleTimeString("vi-VN");
+  render();
+}
+$("btnLogin").onclick=async()=>{
+  pass=$("pass").value;$("loginErr").textContent="";
+  try{await load();try{sessionStorage.setItem("tpass",pass)}catch(e){}$("login").classList.add("hidden");$("main").classList.remove("hidden")}
+  catch(e){$("loginErr").textContent=/mật khẩu/i.test(e.message)?"Sai mật khẩu.":"Không tải được: "+e.message}
+};
+$("pass").addEventListener("keydown",e=>{if(e.key==="Enter")$("btnLogin").click()});
+try{const p=sessionStorage.getItem("tpass");if(p){$("pass").value=p;$("btnLogin").click()}}catch(e){}
+
+function view(){
+  const c=$("fClass").value,q=$("fName").value.trim().toLowerCase();
+  let v=rows.filter(r=>(!c||r.class_name===c)&&(!q||r.student_name.toLowerCase().includes(q)));
+  if($("fBest").checked){
+    const m=new Map();
+    v.forEach(r=>{const k=r.class_name+"|"+r.student_name.toLowerCase();const o=m.get(k);if(!o||+r.score>+o.score)m.set(k,r)});
+    v=[...m.values()];
+  }
+  return v;
+}
+const fmtD=s=>s==null?"–":Math.floor(s/60)+"′"+String(s%60).padStart(2,"0")+"″";
+const fmtT=t=>new Date(t).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"});
+const vn=n=>(+n).toLocaleString("vi-VN",{maximumFractionDigits:2});
+
+function render(){
+  let v=view();
+  const sk=sortKey==="i"?"created_at":sortKey;
+  v.sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x==="string"&&isNaN(+x)?x.localeCompare(y,"vi"):(+new Date(x)||+x)-(+new Date(y)||+y))*sortDir});
+  $("tb").innerHTML=v.length?v.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.student_name)}</td><td>${esc(r.class_name)}</td>
+    <td class="n sc ${+r.score>=8?"hi":+r.score<5?"lo":""}">${vn(r.score)}</td><td class="n">${r.correct}</td><td class="n">${r.wrong}</td><td class="n">${r.blank}</td>
+    <td class="n">${fmtD(r.duration_sec)}</td><td>${fmtT(r.created_at)}</td><td><button class="del" data-id="${+r.id}" title="Xóa bài này">🗑</button></td></tr>`).join("")
+    :'<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px">Chưa có học sinh nào nộp bài.</td></tr>';
+  $("tb").querySelectorAll(".del").forEach(b=>b.onclick=()=>delRow(+b.dataset.id,b));
+  const sc=v.map(r=>+r.score);
+  $("kN").textContent=v.length;
+  $("kAvg").textContent=sc.length?vn(sc.reduce((a,b)=>a+b,0)/sc.length):"–";
+  $("kMax").textContent=sc.length?vn(Math.max(...sc)):"–";
+  $("kMin").textContent=sc.length?vn(Math.min(...sc)):"–";
+  $("kPass").textContent=sc.length?Math.round(sc.filter(s=>s>=5).length/sc.length*100)+"%":"–";
+  const bins=Array(11).fill(0);sc.forEach(s=>bins[Math.min(10,Math.floor(s))]++);
+  const mx=Math.max(1,...bins);
+  $("dist").innerHTML=bins.map((n,i)=>`<div><small>${n||""}</small><span style="height:${n/mx*100}%"></span>${i===10?"10":i+"–"+(i+1)}</div>`).join("");
+  const key=KEYS[$("exam").value]||"";
+  $("qgrid").innerHTML=[...key].map((k,i)=>{
+    const p=v.length?v.filter(r=>r.answers[i]===k).length/v.length:null;
+    const bg=p==null?"#eee":`hsl(${Math.round(p*120)},70%,${p<.5?88:85}%)`;
+    return `<div style="background:${bg}">Câu ${i+1}<br>${p==null?"–":Math.round(p*100)+"%"}</div>`;
+  }).join("");
+}
+async function delRow(id,b){
+  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Xóa?";setTimeout(()=>{b.dataset.c="";b.textContent="🗑"},3000);return}
+  try{await rpc("admin_delete_result",{p_pass:pass,p_id:id});await load()}catch(e){$("info").textContent="Không xóa được: "+e.message}
+}
+document.querySelectorAll("th[data-s]").forEach(th=>th.onclick=()=>{
+  const k=th.dataset.s;sortDir=sortKey===k?-sortDir:(k==="student_name"||k==="class_name"?1:-1);sortKey=k;
+  document.querySelectorAll("th[data-s]").forEach(t=>t.textContent=t.textContent.replace(/ [▴▾]$/,""));
+  th.textContent+=sortDir>0?" ▴":" ▾";render();
+});
+["fClass","fBest"].forEach(id=>$(id).onchange=render);$("fName").oninput=render;
+$("btnReload").onclick=()=>load().catch(e=>$("info").textContent="Lỗi: "+e.message);
+$("btnCsv").onclick=()=>{
+  const v=view().sort((a,b)=>a.class_name.localeCompare(b.class_name,"vi")||a.student_name.localeCompare(b.student_name,"vi"));
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const lines=[["STT","Họ và tên","Lớp","Điểm","Số câu đúng","Sai","Bỏ trống","Thời gian (giây)","Nộp lúc","Bài làm"].map(q).join(",")];
+  v.forEach((r,i)=>lines.push([i+1,r.student_name,r.class_name,String(r.score).replace(".",","),r.correct,r.wrong,r.blank,r.duration_sec??"",new Date(r.created_at).toLocaleString("vi-VN"),r.answers].map(q).join(",")));
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  a.download="BangDiem_"+$("exam").value+($("fClass").value?"_"+$("fClass").value:"")+".csv";
+  document.body.appendChild(a);a.click();a.remove();
+};
+}
+</script>
+</body>
+</html>
